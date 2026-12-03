@@ -2533,6 +2533,579 @@
         }
       }
     },
+    "/personas/": {
+      "get": {
+        "operationId": "personas_list",
+        "description": "Browse the personas available for post author attribution.",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "personas"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPersonaList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/personas/{id}/": {
+      "get": {
+        "operationId": "personas_retrieve",
+        "description": "Browse the personas available for post author attribution.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this persona.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "personas"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Persona"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/posts/": {
+      "get": {
+        "operationId": "posts_list",
+        "description": "Authored posts\n\nBrowse posts. Use include_draft=true to include your drafts through own\npermissions, or other creators' drafts with view_draft_post. Normal view\npermissions still apply. Filter by tag, author, creator, status, date, or title.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "author",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "creator",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_draft",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Include your own drafts or drafts allowed by view_draft_post"
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_after",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_before",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "description": "* `0` - Archived\n* `1` - Published\n* `2` - Draft"
+          },
+          {
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated tag slugs"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "posts"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPostListList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/posts/{slug}/": {
+      "get": {
+        "operationId": "posts_retrieve",
+        "description": "Read an authored post\n\nFetch the full Markdown body by slug. Drafts require include_draft=true\nand own permission for your post or view_draft_post for another creator's\npost. Normal view permissions still apply.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "author",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "creator",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_draft",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Include your own drafts or drafts allowed by view_draft_post"
+          },
+          {
+            "in": "query",
+            "name": "published_at_after",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_before",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "description": "* `0` - Archived\n* `1` - Published\n* `2` - Draft"
+          },
+          {
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated tag slugs"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "posts"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/posts/{slug}/revisions/": {
+      "get": {
+        "operationId": "posts_revisions_list",
+        "description": "Post revision history\n\nList content revisions, newest first. Requires post read access and\ncreator or editor permissions. Draft reads require include_draft=true.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "author",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "creator",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_draft",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Include your own drafts or drafts allowed by view_draft_post"
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_after",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_before",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "description": "* `0` - Archived\n* `1` - Published\n* `2` - Draft"
+          },
+          {
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated tag slugs"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "posts"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPostRevisionListList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/posts/{slug}/revisions/{revision_version}/": {
+      "get": {
+        "operationId": "posts_revisions_retrieve",
+        "description": "Read a content revision with the same private access as its history.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "author",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "creator",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_draft",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Include your own drafts or drafts allowed by view_draft_post"
+          },
+          {
+            "in": "query",
+            "name": "published_at_after",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_at_before",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revision_version",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "description": "* `0` - Archived\n* `1` - Published\n* `2` - Draft"
+          },
+          {
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated tag slugs"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "posts"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostRevision"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
     "/security/exploits/": {
       "get": {
         "operationId": "security_exploits_list",
@@ -5311,6 +5884,38 @@
           }
         }
       },
+      "PaginatedPersonaList": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "object",
+            "properties": {
+              "next": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=4"
+              },
+              "previous": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=2"
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "example": 123
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Persona"
+            }
+          }
+        }
+      },
       "PaginatedPodcastItemReadOnlyList": {
         "type": "object",
         "properties": {
@@ -5339,6 +5944,70 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PodcastItemReadOnly"
+            }
+          }
+        }
+      },
+      "PaginatedPostListList": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "object",
+            "properties": {
+              "next": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=4"
+              },
+              "previous": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=2"
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "example": 123
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostList"
+            }
+          }
+        }
+      },
+      "PaginatedPostRevisionListList": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "object",
+            "properties": {
+              "next": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=4"
+              },
+              "previous": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "http://api.example.org/accounts/?page=2"
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "example": 123
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostRevisionList"
             }
           }
         }
@@ -5695,6 +6364,45 @@
         "type": "string",
         "description": "* `head_and_shoulders` - Head & Shoulders\n* `inverse_head_and_shoulders` - Inverse Head & Shoulders\n* `double_top` - Double Top\n* `double_bottom` - Double Bottom\n* `triple_top` - Triple Top\n* `triple_bottom` - Triple Bottom\n* `ascending_triangle` - Ascending Triangle\n* `descending_triangle` - Descending Triangle"
       },
+      "Persona": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "readOnly": true
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "readOnly": true
+          },
+          "bio": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "bio",
+          "email",
+          "id",
+          "image_url",
+          "name",
+          "username"
+        ]
+      },
       "PodcastItemReadOnly": {
         "type": "object",
         "properties": {
@@ -5808,6 +6516,340 @@
           "config",
           "data"
         ]
+      },
+      "Post": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "type": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true
+          },
+          "metadata": {
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true
+          },
+          "slug": {
+            "type": "string",
+            "readOnly": true,
+            "pattern": "^[-a-zA-Z0-9_]+$"
+          },
+          "excerpt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "cover_image": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          },
+          "cover_image_alt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Persona"
+              }
+            ],
+            "readOnly": true
+          },
+          "author_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PostStatusEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagReadOnly"
+            },
+            "readOnly": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "content": {
+            "type": "string",
+            "readOnly": true,
+            "description": "Full post body in Markdown."
+          }
+        },
+        "required": [
+          "author",
+          "author_name",
+          "content",
+          "cover_image",
+          "cover_image_alt",
+          "created",
+          "excerpt",
+          "id",
+          "metadata",
+          "modified",
+          "published_at",
+          "slug",
+          "status",
+          "tags",
+          "title",
+          "type",
+          "version"
+        ]
+      },
+      "PostList": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "type": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true
+          },
+          "metadata": {
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true
+          },
+          "slug": {
+            "type": "string",
+            "readOnly": true,
+            "pattern": "^[-a-zA-Z0-9_]+$"
+          },
+          "excerpt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "cover_image": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          },
+          "cover_image_alt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Persona"
+              }
+            ],
+            "readOnly": true
+          },
+          "author_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PostStatusEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagReadOnly"
+            },
+            "readOnly": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "author",
+          "author_name",
+          "cover_image",
+          "cover_image_alt",
+          "created",
+          "excerpt",
+          "id",
+          "metadata",
+          "modified",
+          "published_at",
+          "slug",
+          "status",
+          "tags",
+          "title",
+          "type",
+          "version"
+        ]
+      },
+      "PostRevision": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true
+          },
+          "excerpt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "cover_image": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          },
+          "cover_image_alt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagReadOnly"
+            },
+            "readOnly": true
+          },
+          "editor": {
+            "type": "integer",
+            "readOnly": true,
+            "nullable": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "content": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "content",
+          "cover_image",
+          "cover_image_alt",
+          "created",
+          "editor",
+          "excerpt",
+          "tags",
+          "title",
+          "version"
+        ]
+      },
+      "PostRevisionList": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true
+          },
+          "excerpt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "cover_image": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          },
+          "cover_image_alt": {
+            "type": "string",
+            "readOnly": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagReadOnly"
+            },
+            "readOnly": true
+          },
+          "editor": {
+            "type": "integer",
+            "readOnly": true,
+            "nullable": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "cover_image",
+          "cover_image_alt",
+          "created",
+          "editor",
+          "excerpt",
+          "tags",
+          "title",
+          "version"
+        ]
+      },
+      "PostStatusEnum": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "description": "* `0` - Archived\n* `1` - Published\n* `2` - Draft"
       },
       "ProtocolFeesRead": {
         "type": "object",
@@ -6268,7 +7310,8 @@
             "readOnly": true
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 100
           },
           "is_excluded": {
             "type": "boolean"

@@ -72,6 +72,7 @@ export const API_COMMANDS = {
   trending: "curl https://api.alphaday.com/items/news/trending/?limit=3",
   dao: "curl https://api.alphaday.com/items/dao/?limit=5",
   podcasts: "curl https://api.alphaday.com/items/podcasts/?limit=5",
+  exploits: "curl https://api.alphaday.com/security/exploits/?limit=3",
   getStarted: "curl https://api.alphaday.com/get-started/",
   mcpUrl: "https://api.alphaday.com/mcp",
   mcporter: "mcporter config add alphaday --url https://api.alphaday.com/mcp",

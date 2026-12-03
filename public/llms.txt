@@ -11,11 +11,11 @@ programmatic surfaces below; the product is the shop window, the layer is
 the thing.
 
 This file is generated at build time from the live API spec and a live MCP
-tools/list call. Generated: 2026-11-04
+tools/list call. Generated: 2026-12-03
 
 ## Start here
 
-- [OpenAPI spec](https://alphaday.com/openapi.json): OpenAPI 3.0.3 description of all 59 REST endpoints. Also served at https://api.alphaday.com/openapi.json
+- [OpenAPI spec](https://alphaday.com/openapi.json): OpenAPI 3.0.3 description of all 65 REST endpoints. Also served at https://api.alphaday.com/openapi.json
 - [MCP endpoint](https://api.alphaday.com/mcp): streamable HTTP, protocol 2025-06-18 (v1.30.0), 61 tools. No credentials required
 - [MCP setup guide](https://alphaday.com/mcp): what the server holds and how to connect each client
 - [API overview](https://alphaday.com/api): what the layer covers and how to reach it
@@ -58,7 +58,7 @@ MCP client configuration:
 
 ## Data collections
 
-59 endpoints across 16 collections, all
+65 endpoints across 18 collections, all
 under `https://api.alphaday.com`.
 
 - **News** (6 endpoints) — `/items/news/`
@@ -77,6 +77,8 @@ under `https://api.alphaday.com`.
 - **Trending Keywords** (2 endpoints) — `/keywords/trending/`
 - **Kasandra AI** (1 endpoint) — `/kasandra/patterns/{coin}/`
 - **Tags & Projects** (2 endpoints) — `/tags/`
+- **personas** (2 endpoints) — `/personas/`
+- **posts** (4 endpoints) — `/posts/`
 
 Full parameter and response detail: https://alphaday.com/llms-full.txt
 

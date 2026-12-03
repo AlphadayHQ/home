@@ -64,6 +64,15 @@ const AuthorPage = ({ page }) => {
               )}
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
+            {author.also && (
+              <a
+                href={author.also.href}
+                className={`inline-flex items-center gap-1.5 text-[15px] font-medium text-text ${LINK}`}
+              >
+                {author.also.label}
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            )}
           </div>
 
           {latest.length === 0 ? (
