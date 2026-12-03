@@ -11,11 +11,11 @@ programmatic surfaces below; the product is the shop window, the layer is
 the thing.
 
 This file is generated at build time from the live API spec and a live MCP
-tools/list call. Generated: 2026-11-04
+tools/list call. Generated: 2026-12-03
 
 ## Start here
 
-- [OpenAPI spec](https://alphaday.com/openapi.json): OpenAPI 3.0.3 description of all 59 REST endpoints. Also served at https://api.alphaday.com/openapi.json
+- [OpenAPI spec](https://alphaday.com/openapi.json): OpenAPI 3.0.3 description of all 65 REST endpoints. Also served at https://api.alphaday.com/openapi.json
 - [MCP endpoint](https://api.alphaday.com/mcp): streamable HTTP, protocol 2025-06-18 (v1.30.0), 61 tools. No credentials required
 - [MCP setup guide](https://alphaday.com/mcp): what the server holds and how to connect each client
 - [API overview](https://alphaday.com/api): what the layer covers and how to reach it
@@ -58,7 +58,7 @@ MCP client configuration:
 
 ## Data collections
 
-59 endpoints across 16 collections, all
+65 endpoints across 18 collections, all
 under `https://api.alphaday.com`.
 
 - **News** (6 endpoints) — `/items/news/`
@@ -77,6 +77,8 @@ under `https://api.alphaday.com`.
 - **Trending Keywords** (2 endpoints) — `/keywords/trending/`
 - **Kasandra AI** (1 endpoint) — `/kasandra/patterns/{coin}/`
 - **Tags & Projects** (2 endpoints) — `/tags/`
+- **personas** (2 endpoints) — `/personas/`
+- **posts** (4 endpoints) — `/posts/`
 
 
 ## MCP tools
@@ -769,6 +771,67 @@ Browse the tag taxonomy (projects, chains, categories). Filter by item type, key
 - Returns: object of `Tag`
 - Fields: id, name, slug, keywords, parents
 - `curl https://api.alphaday.com/tags/123/`
+
+## personas
+
+### GET /personas/
+
+**Browse the personas available for post author attribution.**
+
+- Parameters: limit (integer), page (integer)
+- Returns: paginated of `Persona`
+- Fields: id, name, image_url, username, email, bio
+- `curl https://api.alphaday.com/personas/`
+
+### GET /personas/{id}/
+
+**Browse the personas available for post author attribution.**
+
+- Parameters: id (integer, required)
+- Returns: object of `Persona`
+- Fields: id, name, image_url, username, email, bio
+- `curl https://api.alphaday.com/personas/123/`
+
+## posts
+
+### GET /posts/
+
+**Authored posts**
+Browse posts. Use include_draft=true to include your drafts through own permissions, or other creators' drafts with view_draft_post. Normal view permissions still apply. Filter by tag, author, creator, status, date, or title.
+
+- Parameters: author (integer), creator (integer), include_draft (boolean), limit (integer), page (integer), published_at_after (string), published_at_before (string), search (string), status (integer), tags (string), type (string)
+- Returns: paginated of `PostList`
+- Fields: id, version, type, metadata, title, slug, excerpt, cover_image, cover_image_alt, author, author_name, status, published_at, tags, created, modified
+- `curl https://api.alphaday.com/posts/`
+
+### GET /posts/{slug}/
+
+**Read an authored post**
+Fetch the full Markdown body by slug. Drafts require include_draft=true and own permission for your post or view_draft_post for another creator's post. Normal view permissions still apply.
+
+- Parameters: author (integer), creator (integer), include_draft (boolean), published_at_after (string), published_at_before (string), search (string), slug (string, required), status (integer), tags (string), type (string)
+- Returns: object of `Post`
+- Fields: id, version, type, metadata, title, slug, excerpt, cover_image, cover_image_alt, author, author_name, status, published_at, tags, created, modified, content
+- `curl https://api.alphaday.com/posts/123/`
+
+### GET /posts/{slug}/revisions/
+
+**Post revision history**
+List content revisions, newest first. Requires post read access and creator or editor permissions. Draft reads require include_draft=true.
+
+- Parameters: author (integer), creator (integer), include_draft (boolean), limit (integer), page (integer), published_at_after (string), published_at_before (string), search (string), slug (string, required), status (integer), tags (string), type (string)
+- Returns: paginated of `PostRevisionList`
+- Fields: version, title, excerpt, cover_image, cover_image_alt, tags, editor, created
+- `curl https://api.alphaday.com/posts/123/revisions/`
+
+### GET /posts/{slug}/revisions/{revision_version}/
+
+**Read a content revision with the same private access as its history.**
+
+- Parameters: author (integer), creator (integer), include_draft (boolean), published_at_after (string), published_at_before (string), revision_version (integer, required), search (string), slug (string, required), status (integer), tags (string), type (string)
+- Returns: object of `PostRevision`
+- Fields: version, title, excerpt, cover_image, cover_image_alt, tags, editor, created, content
+- `curl https://api.alphaday.com/posts/123/revisions/123/`
 
 ## Notes
 

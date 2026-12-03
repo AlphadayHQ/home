@@ -40,6 +40,8 @@ import { Route as ResearchTrendingIndexRouteImport } from './routes/research.tre
 import { Route as ResearchTrendingSlugRouteImport } from './routes/research.trending.$slug'
 import { Route as SecurityExploitsIndexRouteImport } from './routes/security.exploits.index'
 import { Route as SecurityExploitsSlugRouteImport } from './routes/security.exploits.$slug'
+import { Route as SecurityExploitsTopicsIndexRouteImport } from './routes/security.exploits.topics.index'
+import { Route as SecurityExploitsTopicsTopicRouteImport } from './routes/security.exploits.topics.$topic'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -196,6 +198,18 @@ const SecurityExploitsSlugRoute = SecurityExploitsSlugRouteImport.update({
   path: '/security/exploits/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityExploitsTopicsIndexRoute =
+  SecurityExploitsTopicsIndexRouteImport.update({
+    id: '/security/exploits/topics/',
+    path: '/security/exploits/topics/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SecurityExploitsTopicsTopicRoute =
+  SecurityExploitsTopicsTopicRouteImport.update({
+    id: '/security/exploits/topics/$topic',
+    path: '/security/exploits/topics/$topic',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -229,6 +243,8 @@ export interface FileRoutesByFullPath {
   '/research/podcasts/': typeof ResearchPodcastsIndexRoute
   '/research/trending/': typeof ResearchTrendingIndexRoute
   '/security/exploits/': typeof SecurityExploitsIndexRoute
+  '/security/exploits/topics/$topic': typeof SecurityExploitsTopicsTopicRoute
+  '/security/exploits/topics/': typeof SecurityExploitsTopicsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -262,6 +278,8 @@ export interface FileRoutesByTo {
   '/research/podcasts': typeof ResearchPodcastsIndexRoute
   '/research/trending': typeof ResearchTrendingIndexRoute
   '/security/exploits': typeof SecurityExploitsIndexRoute
+  '/security/exploits/topics/$topic': typeof SecurityExploitsTopicsTopicRoute
+  '/security/exploits/topics': typeof SecurityExploitsTopicsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -296,6 +314,8 @@ export interface FileRoutesById {
   '/research/podcasts/': typeof ResearchPodcastsIndexRoute
   '/research/trending/': typeof ResearchTrendingIndexRoute
   '/security/exploits/': typeof SecurityExploitsIndexRoute
+  '/security/exploits/topics/$topic': typeof SecurityExploitsTopicsTopicRoute
+  '/security/exploits/topics/': typeof SecurityExploitsTopicsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -331,6 +351,8 @@ export interface FileRouteTypes {
     | '/research/podcasts/'
     | '/research/trending/'
     | '/security/exploits/'
+    | '/security/exploits/topics/$topic'
+    | '/security/exploits/topics/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -364,6 +386,8 @@ export interface FileRouteTypes {
     | '/research/podcasts'
     | '/research/trending'
     | '/security/exploits'
+    | '/security/exploits/topics/$topic'
+    | '/security/exploits/topics'
   id:
     | '__root__'
     | '/'
@@ -397,6 +421,8 @@ export interface FileRouteTypes {
     | '/research/podcasts/'
     | '/research/trending/'
     | '/security/exploits/'
+    | '/security/exploits/topics/$topic'
+    | '/security/exploits/topics/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -431,6 +457,8 @@ export interface RootRouteChildren {
   ResearchPodcastsIndexRoute: typeof ResearchPodcastsIndexRoute
   ResearchTrendingIndexRoute: typeof ResearchTrendingIndexRoute
   SecurityExploitsIndexRoute: typeof SecurityExploitsIndexRoute
+  SecurityExploitsTopicsTopicRoute: typeof SecurityExploitsTopicsTopicRoute
+  SecurityExploitsTopicsIndexRoute: typeof SecurityExploitsTopicsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -652,6 +680,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SecurityExploitsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security/exploits/topics/': {
+      id: '/security/exploits/topics/'
+      path: '/security/exploits/topics'
+      fullPath: '/security/exploits/topics/'
+      preLoaderRoute: typeof SecurityExploitsTopicsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security/exploits/topics/$topic': {
+      id: '/security/exploits/topics/$topic'
+      path: '/security/exploits/topics/$topic'
+      fullPath: '/security/exploits/topics/$topic'
+      preLoaderRoute: typeof SecurityExploitsTopicsTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -687,6 +729,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchPodcastsIndexRoute: ResearchPodcastsIndexRoute,
   ResearchTrendingIndexRoute: ResearchTrendingIndexRoute,
   SecurityExploitsIndexRoute: SecurityExploitsIndexRoute,
+  SecurityExploitsTopicsTopicRoute: SecurityExploitsTopicsTopicRoute,
+  SecurityExploitsTopicsIndexRoute: SecurityExploitsTopicsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

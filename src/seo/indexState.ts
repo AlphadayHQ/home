@@ -23,6 +23,7 @@ import { capabilityPaths } from "../data/capabilityPages.js";
 import { recipePaths } from "../data/cookbook.js";
 import { mcpClientPaths } from "../data/mcpClients.js";
 import { authorPaths } from "../data/authors.ts";
+import { exploitTopicPaths } from "../data/exploitTopicPaths.ts";
 
 
 /** §4.1's three layers. */
@@ -174,6 +175,15 @@ const STATIC_STATES: Record<string, IndexState> = {
    * Promoted because every byline links to one.
    */
   ...promote(authorPaths()),
+
+  /*
+   * The exploit topic pages and their hub: each a page built from real cases in the analyses, so promoted like the analyses.
+   * Only built topics are listed; a held one has no route. A topic whose live
+   * cases fall under five answers 404 until the next deploy drops it here; the
+   * case map leaves every built topic at seven or more, so that takes several
+   * archived analyses, and the route logs it the first time.
+   */
+  ...promote(exploitTopicPaths()),
 };
 
 /**
