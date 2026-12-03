@@ -1,4 +1,5 @@
 import { EXPLOIT_HUB, EXPLOIT_TYPE } from "./exploitPosts.ts";
+import { EXPLOIT_TOPICS_HUB } from "./exploitTopicPaths.ts";
 import { GOVERNANCE_SECTION, GOVERNANCE_TYPE } from "./governanceProposals.ts";
 import { PODCAST_HUB, PODCAST_TYPE } from "./podcastPosts.ts";
 import { TRENDING_HUB, TRENDING_TYPE } from "./trending.ts";
@@ -31,6 +32,8 @@ export interface Author {
   /** Where every page under this name is listed. */
   hub: string;
   hubLabel: string;
+  /** A second index of the beat's pages, where it has one. */
+  also?: { href: string; label: string };
   /** The bio, a paragraph per entry. */
   bio: string[];
 }
@@ -55,6 +58,7 @@ export const AUTHORS: readonly Author[] = [
     type: EXPLOIT_TYPE,
     hub: EXPLOIT_HUB,
     hubLabel: "Every exploit analysis",
+    also: { href: EXPLOIT_TOPICS_HUB, label: "Exploits by topic" },
     bio: [
       "David covers crypto security for Alphaday: how each exploit worked, the losses reported, and what the protocol and the researchers said about it.",
       "Each analysis is built from the incident reports, the onchain record and the press coverage, and follows the attack transaction rather than the headline.",
