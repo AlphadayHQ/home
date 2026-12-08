@@ -1428,6 +1428,11 @@ export const CAPABILITY_PAGES = {
     ],
     knownLimits: [
       {
+        title: "Both values come from outside indexes.",
+        body:
+          "Bitcoin's value is the Crypto Fear & Greed Index by Alternative.me (alternative.me/crypto/fear-and-greed-index), read once a day; Ethereum's comes from ethereumfear.com. Credit Alternative.me next to the Bitcoin value wherever you display it, as Alphaday does here.",
+      },
+      {
         title: "Two assets, despite what \"per asset\" suggests.",
         body:
           "Only BTC and ETH are scored. There is no per-altcoin index here, and no parameter that adds one.",

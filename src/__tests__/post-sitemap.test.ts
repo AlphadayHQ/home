@@ -165,6 +165,7 @@ describe("the sitemap index", () => {
       "https://alphaday.com/sitemaps/pages.xml",
       "https://alphaday.com/sitemaps/projects.xml",
       "https://alphaday.com/sitemaps/posts.xml",
+      "https://alphaday.com/sitemaps/compare.xml",
     ]);
   });
 

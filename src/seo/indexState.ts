@@ -58,6 +58,15 @@ const STATIC_STATES: Record<string, IndexState> = {
   "/api/docs": "promoted",
   "/mcp": "promoted",
   "/cookbook": "promoted",
+  /*
+   * The comparison pages. The hub shows no facts and is listed at build. The
+   * two pillar index pages are listed here so their routes are known, but they
+   * decide their own index state per request and are listed live in
+   * `/sitemaps/compare.xml`, like every comparison page (`data/compare`).
+   */
+  "/compare": "promoted",
+  "/compare/mcp": "promoted",
+  "/compare/best": "promoted",
   "/dashboards": "promoted",
   /*
    * B4's events calendar. Promoted on the same reasoning as the digest tier —

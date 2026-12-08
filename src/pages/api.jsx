@@ -11,6 +11,7 @@ import {
 import alphaday from "../images/logo-notext.webp";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import CONFIG from "../config";
+import ComparedWith from "../components/ComparedWith";
 import { FEATURED_INSTALLS } from "../data/mcpClients";
 import {
   API_COMMANDS,
@@ -583,7 +584,8 @@ const ApiPage = () => {
               </button>
 
               <p className="text-xs text-text-muted/60 text-center uppercase tracking-wider font-semibold">
-                Fair-use rate limits apply.
+                Fair-use rate limits apply. A throttled call gets HTTP 429
+                with a Retry-After header.
                 <br />
                 We&apos;ll always tell you before anything changes.
               </p>
@@ -616,6 +618,7 @@ const ApiPage = () => {
             >
               Read the full docs <ArrowRight className="w-4 h-4" />
             </a>
+            <ComparedWith owner={CONFIG.api} className="mx-auto mt-12 max-w-md" />
           </div>
         </section>
       </main>

@@ -11,7 +11,7 @@ programmatic surfaces below; the product is the shop window, the layer is
 the thing.
 
 This file is generated at build time from the live API spec and a live MCP
-tools/list call. Generated: 2026-12-03
+tools/list call. Generated: 2026-12-08
 
 ## Start here
 
@@ -151,6 +151,6 @@ initialize response.
 
 ## Notes
 
-- Rate limits are not published. The API is open; use it considerately.
+- Rate limits are not published. The API is open; use it considerately. A throttled call gets HTTP 429 with a `Retry-After` header giving the seconds to wait.
 - `https://alphaday.com/sitemap.xml` lists the indexable pages on the marketing site.
 - The dashboards at https://alphaday.com and app.alphaday.com are built on this same layer.

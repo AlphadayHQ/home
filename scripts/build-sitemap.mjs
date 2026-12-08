@@ -33,6 +33,7 @@ import {
 import { SITE_URL, SITEMAP_FILES, sitemapIndexXml, urlsetXml } from "../src/seo/sitemapXml.ts";
 import { digestPaths } from "../src/data/digestEntities.js";
 import { POST_HUBS } from "../src/data/postPages.ts";
+import { COMPARE_LIVE_HUBS } from "../src/data/compare/paths.ts";
 import { shapeRows } from "../src/data/eventRows.ts";
 import {
   monthBounds,
@@ -228,7 +229,9 @@ async function main() {
   // from the sitemap. Each path is still filtered through the same gate, so a
   // route that is not `promoted` cannot be listed either way.
   const rolling = new Set(digestPaths());
-  const listedWithPosts = new Set(POST_HUBS.map((hub) => hub.path));
+  // Hubs listed live: the post hubs with their posts, the comparison pillar
+  // pages in `compare.xml`, where their 120-day rule is applied per request.
+  const listedWithPosts = new Set([...POST_HUBS.map((hub) => hub.path), ...COMPARE_LIVE_HUBS]);
   const staticLinks = staticPaths()
     // A hub whose floor a publish changes is listed live, with the posts.
     .filter((path) => belongsInSitemap(indexStateFor(path)) && !listedWithPosts.has(path))
@@ -261,8 +264,8 @@ async function main() {
 
   write("sitemaps/pages.xml", urlsetXml(staticLinks));
   write("sitemaps/projects.xml", urlsetXml(projectLinks));
-  // `posts.xml` is listed but not written: it is served live by its own route
-  // (`src/routes/sitemaps.posts[.]xml.ts`), and a file here would shadow it,
+  // `posts.xml` and `compare.xml` are listed but not written: each is served
+  // live by its own route (`src/routes/sitemaps.*[.]xml.ts`), and a file here would shadow it,
   // because `server.mjs` serves `dist/client` before the app.
   write("sitemap.xml", sitemapIndexXml(SITEMAP_FILES.map((loc) => ({ loc }))));
 

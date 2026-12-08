@@ -304,7 +304,7 @@ function endpointDetail(docs) {
 const FOOTER = `
 ## Notes
 
-- Rate limits are not published. The API is open; use it considerately.
+- Rate limits are not published. The API is open; use it considerately. A throttled call gets HTTP 429 with a \`Retry-After\` header giving the seconds to wait.
 - \`${SITE}/sitemap.xml\` lists the indexable pages on the marketing site.
 - The dashboards at ${SITE} and app.alphaday.com are built on this same layer.
 `;

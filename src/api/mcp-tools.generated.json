@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T12:39:27.094Z",
+  "fetchedAt": "2026-12-08T22:04:15.599Z",
   "serverInfo": {
     "name": "alphaday",
     "version": "1.30.0"
@@ -7,15 +7,20 @@
   "tools": [
     {
       "name": "get_server_instructions",
+      "title": "Get Server Instructions",
       "description": "Return MCP server instructions (if any). Always call first.",
       "inputSchema": {
         "properties": {},
         "title": "_get_server_instructionsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_fear_greed_index",
+      "title": "Get Fear Greed Index",
       "description": "GET get for fear & greed index.",
       "inputSchema": {
         "properties": {
@@ -62,10 +67,14 @@
         },
         "title": "get_fear_greed_indexArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_market_coins",
+      "title": "Get Market Coins",
       "description": "Coin prices & market data\n\nContinuously-updated market snapshots for the top coins by rank —\nprice, market cap and volume.",
       "inputSchema": {
         "properties": {
@@ -112,10 +121,14 @@
         },
         "title": "get_market_coinsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_market_coins_history",
+      "title": "Get Market Coins History",
       "description": "Coin price history\n\nHistorical price, market-cap and volume series for one coin, returned\nas a single object (not a paginated list). Set the window with\nrange: 1D, 1W, 1M, 3M, YTD, 1Y, 3Y or ALL (default 1D).",
       "inputSchema": {
         "properties": {
@@ -151,10 +164,14 @@
         ],
         "title": "get_market_coins_historyArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_market_coins_detail",
+      "title": "Get Market Coins Detail",
       "description": "Get a single coin's market data\n\nCurrent market data for one coin by ID, slug — price,\nmarket cap and volume.",
       "inputSchema": {
         "properties": {
@@ -190,10 +207,14 @@
         ],
         "title": "get_market_coins_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_market_trending",
+      "title": "Get Market Trending",
       "description": "Trending coins\n\nThe coins trending right now, ranked by score, with price\nand 24h change.",
       "inputSchema": {
         "properties": {
@@ -240,10 +261,14 @@
         },
         "title": "get_market_trendingArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_market_trending_detail",
+      "title": "Get Market Trending Detail",
       "description": "Get a single trending coin\n\nFetch one trending-coin snapshot by its ID.",
       "inputSchema": {
         "properties": {
@@ -279,10 +304,14 @@
         ],
         "title": "get_market_trending_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_fees",
+      "title": "Get Tvl Fees",
       "description": "Protocol fees & revenue\n\nFee and revenue data across DeFi protocols — 24h, 7d and 30d totals\nplus revenue. Filter by project, project type (protocol/chain) or tags.",
       "inputSchema": {
         "properties": {
@@ -329,10 +358,14 @@
         },
         "title": "get_tvl_feesArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_fees_top",
+      "title": "Get Tvl Fees Top",
       "description": "Top protocols by fees/revenue\n\nThe top protocols ranked by fees or revenue over a timeframe, as a\n{protocols: {config, data}} object (not a paginated list).",
       "inputSchema": {
         "properties": {
@@ -379,10 +412,14 @@
         },
         "title": "get_tvl_fees_topArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_fees_detail",
+      "title": "Get Tvl Fees Detail",
       "description": "Get a single protocol's fees\n\nFee and revenue data for one protocol by its ID.",
       "inputSchema": {
         "properties": {
@@ -418,10 +455,14 @@
         ],
         "title": "get_tvl_fees_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_yields",
+      "title": "Get Tvl Yields",
       "description": "Yield pools (APY)\n\nDeFi yield pools with APY (base and reward), TVL and\nimpermanent-loss risk. Filter by chain, project or pool symbol.",
       "inputSchema": {
         "properties": {
@@ -468,10 +509,14 @@
         },
         "title": "get_tvl_yieldsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_yields_top",
+      "title": "Get Tvl Yields Top",
       "description": "Top yield pools by APY or TVL\n\nThe top yield pools ranked by APY or TVL, as a {pools: {config, data}}\nobject (not a paginated list). Powered by DefiLlama.",
       "inputSchema": {
         "properties": {
@@ -518,10 +563,14 @@
         },
         "title": "get_tvl_yields_topArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_yields_detail",
+      "title": "Get Tvl Yields Detail",
       "description": "Get a single yield pool\n\nData for one yield pool by its ID.",
       "inputSchema": {
         "properties": {
@@ -557,10 +606,14 @@
         ],
         "title": "get_tvl_yields_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_stablecoins",
+      "title": "Get Tvl Stablecoins",
       "description": "Stablecoins\n\nStablecoin data — peg type and mechanism, price and circulating\nsupply. Filter by symbol, peg type or name. Use the detail endpoint\nfor the per-chain breakdown.",
       "inputSchema": {
         "properties": {
@@ -607,10 +660,14 @@
         },
         "title": "get_tvl_stablecoinsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tvl_stablecoins_detail",
+      "title": "Get Tvl Stablecoins Detail",
       "description": "Get a single stablecoin\n\nData for one stablecoin by its ID.",
       "inputSchema": {
         "properties": {
@@ -646,10 +703,14 @@
         ],
         "title": "get_tvl_stablecoins_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_blogs",
+      "title": "Get Blogs",
       "description": "Latest crypto blog posts\n\nBrowse blog and research posts aggregated from 130+ project and research\nfeeds. Filter by project (tags), source, publication date or time period.",
       "inputSchema": {
         "properties": {
@@ -696,10 +757,14 @@
         },
         "title": "get_blogsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_blogs",
+      "title": "Get Trending Blogs",
       "description": "Trending blog posts\n\nThe posts getting the most attention right now, ranked by trendiness.\nOptionally narrow with tags.",
       "inputSchema": {
         "properties": {
@@ -746,10 +811,14 @@
         },
         "title": "get_trending_blogsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_blogs_detail",
+      "title": "Get Blogs Detail",
       "description": "Get a single blog post\n\nFetch one blog post by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -785,10 +854,14 @@
         ],
         "title": "get_blogs_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_dao",
+      "title": "Get Dao",
       "description": "DAO governance proposals\n\nBrowse live governance proposals and votes across DAOs, with start and\nend dates. Filter by project (tags), active-only, or start/end date.",
       "inputSchema": {
         "properties": {
@@ -835,10 +908,14 @@
         },
         "title": "get_daoArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_dao",
+      "title": "Get Trending Dao",
       "description": "Trending DAO proposals\n\nThe proposals drawing the most attention right now, ranked by\ntrendiness. Optionally narrow with tags.",
       "inputSchema": {
         "properties": {
@@ -885,10 +962,14 @@
         },
         "title": "get_trending_daoArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_dao_detail",
+      "title": "Get Dao Detail",
       "description": "Get a single DAO proposal\n\nFetch one DAO proposal by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -924,10 +1005,14 @@
         ],
         "title": "get_dao_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_events",
+      "title": "Get Events",
       "description": "Upcoming crypto events\n\nBrowse the crypto events calendar — conferences, community calls, token\nunlocks and more. Filter by event type, date range (period_after /\nperiod_before), active-only, or project (tags).",
       "inputSchema": {
         "properties": {
@@ -974,10 +1059,14 @@
         },
         "title": "get_eventsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_events_subscriptions",
+      "title": "Get Events Subscriptions",
       "description": "Your subscribed events\n\nThe events the signed-in user has subscribed to. Returns an empty\nlist for unauthenticated requests.",
       "inputSchema": {
         "properties": {
@@ -1024,10 +1113,14 @@
         },
         "title": "get_events_subscriptionsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_events_this_week",
+      "title": "Get Events This Week",
       "description": "Events happening this week\n\nA lightweight list of event titles scheduled for the current week,\nMonday to Sunday (up to 200).",
       "inputSchema": {
         "properties": {
@@ -1074,10 +1167,14 @@
         },
         "title": "get_events_this_weekArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_events",
+      "title": "Get Trending Events",
       "description": "Trending events\n\nThe events drawing the most attention right now, ranked by trendiness.\nOptionally narrow to projects with tags.",
       "inputSchema": {
         "properties": {
@@ -1124,10 +1221,14 @@
         },
         "title": "get_trending_eventsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_events_detail",
+      "title": "Get Events Detail",
       "description": "Get a single event\n\nFetch one event by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -1163,10 +1264,14 @@
         ],
         "title": "get_events_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_forum",
+      "title": "Get Forum",
       "description": "Crypto governance forum posts\n\nBrowse discussion posts from 50+ governance and community forums. Filter\nby project (tags), source, publication date or time period.",
       "inputSchema": {
         "properties": {
@@ -1213,10 +1318,14 @@
         },
         "title": "get_forumArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_forum",
+      "title": "Get Trending Forum",
       "description": "Trending forum posts\n\nThe forum discussions getting the most attention right now, ranked by\ntrendiness. Optionally narrow with tags.",
       "inputSchema": {
         "properties": {
@@ -1263,10 +1372,14 @@
         },
         "title": "get_trending_forumArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_forum_detail",
+      "title": "Get Forum Detail",
       "description": "Get a single forum post\n\nFetch one forum post by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -1302,10 +1415,14 @@
         ],
         "title": "get_forum_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_news",
+      "title": "Get News",
       "description": "Latest crypto news headlines\n\nBrowse real-time crypto news aggregated from ~50 outlets, each with a\nsentiment score and source. Filter by project (tags), source, sentiment,\npublication date or time period.",
       "inputSchema": {
         "properties": {
@@ -1352,10 +1469,14 @@
         },
         "title": "get_newsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_news_last_24_hours",
+      "title": "Get News Last 24 Hours",
       "description": "News from the last 24 hours\n\nA lightweight list of news titles published in the last 24 hours (up to\n200) — handy for quick briefings and LLM prompts.",
       "inputSchema": {
         "properties": {
@@ -1402,10 +1523,14 @@
         },
         "title": "get_news_last_24_hoursArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_news_summary",
+      "title": "Get News Summary",
       "description": "AI summary of the news\n\nAn AI-generated briefing of recent crypto news. Optionally focus it on\nspecific projects by passing tags.",
       "inputSchema": {
         "properties": {
@@ -1452,10 +1577,14 @@
         },
         "title": "get_news_summaryArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_news",
+      "title": "Get Trending News",
       "description": "Trending news\n\nThe crypto news drawing the most engagement right now, ranked by a\ntrendiness score. Optionally narrow to projects with tags.",
       "inputSchema": {
         "properties": {
@@ -1502,10 +1631,14 @@
         },
         "title": "get_trending_newsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_news_detail",
+      "title": "Get News Detail",
       "description": "Get a single news article\n\nFetch one news article by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -1541,10 +1674,14 @@
         ],
         "title": "get_news_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_podcasts",
+      "title": "Get Podcasts",
       "description": "Latest crypto podcasts\n\nBrowse crypto podcast episodes aggregated from ~120 feeds, with audio\nURL and duration. Filter by project (tags), source, publication date or\ntime period.",
       "inputSchema": {
         "properties": {
@@ -1591,10 +1728,14 @@
         },
         "title": "get_podcastsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_podcasts",
+      "title": "Get Trending Podcasts",
       "description": "Trending podcasts\n\nThe podcast episodes drawing the most attention right now, ranked by\ntrendiness. Optionally narrow with tags.",
       "inputSchema": {
         "properties": {
@@ -1641,10 +1782,14 @@
         },
         "title": "get_trending_podcastsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_podcasts_detail",
+      "title": "Get Podcasts Detail",
       "description": "Get a single podcast episode\n\nFetch one podcast episode by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -1680,10 +1825,14 @@
         ],
         "title": "get_podcasts_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_videos",
+      "title": "Get Videos",
       "description": "Latest crypto videos\n\nBrowse crypto video content aggregated from ~120 YouTube channels.\nFilter by project (tags), source, publication date or time period.",
       "inputSchema": {
         "properties": {
@@ -1730,10 +1879,14 @@
         },
         "title": "get_videosArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_latest_videos",
+      "title": "Get Latest Videos",
       "description": "Latest video\n\nThe single most recent video (excluding YouTube Shorts). Optionally\nscope to projects with tags.",
       "inputSchema": {
         "properties": {
@@ -1780,10 +1933,14 @@
         },
         "title": "get_latest_videosArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_videos",
+      "title": "Get Trending Videos",
       "description": "Trending videos\n\nThe videos getting the most engagement right now, ranked by trendiness.\nOptionally narrow to projects with tags.",
       "inputSchema": {
         "properties": {
@@ -1830,10 +1987,14 @@
         },
         "title": "get_trending_videosArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_videos_detail",
+      "title": "Get Videos Detail",
       "description": "Get a single video\n\nFetch one video by its ID, with full detail.",
       "inputSchema": {
         "properties": {
@@ -1869,10 +2030,14 @@
         ],
         "title": "get_videos_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tags",
+      "title": "Get Tags",
       "description": "Tags\n\nBrowse the tag taxonomy (projects, chains, categories). Filter by\nitem type, keyword ids, or a parent tag's slug to list its children.",
       "inputSchema": {
         "properties": {
@@ -1919,10 +2084,14 @@
         },
         "title": "get_tagsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_tags_detail",
+      "title": "Get Tags Detail",
       "description": "Retrieve a single tag.",
       "inputSchema": {
         "properties": {
@@ -1958,10 +2127,14 @@
         ],
         "title": "get_tags_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_keywords",
+      "title": "Get Trending Keywords",
       "description": "Trending keywords\n\nThe keywords and topics trending across crypto right now, each with a\nsentiment score and trendiness metric.",
       "inputSchema": {
         "properties": {
@@ -2008,10 +2181,14 @@
         },
         "title": "get_trending_keywordsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_trending_keywords_detail",
+      "title": "Get Trending Keywords Detail",
       "description": "Get a single trending keyword\n\nOne trending keyword by its ID, with its sentiment and trendiness.",
       "inputSchema": {
         "properties": {
@@ -2047,10 +2224,14 @@
         ],
         "title": "get_trending_keywords_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_posts",
+      "title": "Get Posts",
       "description": "Authored posts\n\nBrowse posts. Use include_draft=true to include your drafts through own\npermissions, or other creators' drafts with view_draft_post. Normal view\npermissions still apply. Filter by tag, author, creator, status, date, or title.",
       "inputSchema": {
         "properties": {
@@ -2097,10 +2278,14 @@
         },
         "title": "get_postsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_posts_detail",
+      "title": "Get Posts Detail",
       "description": "Read an authored post\n\nFetch the full Markdown body by slug. Drafts require include_draft=true\nand own permission for your post or view_draft_post for another creator's\npost. Normal view permissions still apply.",
       "inputSchema": {
         "properties": {
@@ -2136,10 +2321,14 @@
         ],
         "title": "get_posts_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_personas",
+      "title": "Get Personas",
       "description": "List persona.",
       "inputSchema": {
         "properties": {
@@ -2186,10 +2375,14 @@
         },
         "title": "get_personasArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_personas_detail",
+      "title": "Get Personas Detail",
       "description": "Retrieve a single persona.",
       "inputSchema": {
         "properties": {
@@ -2225,10 +2418,14 @@
         ],
         "title": "get_personas_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_coin_categories",
+      "title": "Get Coin Categories",
       "description": "Token categories (sectors)\n\nCryptocurrency token categories (e.g. DeFi,\nLayer 1, memecoins), each with aggregate market cap, 24h change, volume\nand coin count. Filter by name or slug.",
       "inputSchema": {
         "properties": {
@@ -2275,10 +2472,14 @@
         },
         "title": "get_coin_categoriesArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_coin_categories_detail",
+      "title": "Get Coin Categories Detail",
       "description": "Get a single token category\n\nOne token category by its ID, with its aggregate market metadata.",
       "inputSchema": {
         "properties": {
@@ -2314,10 +2515,14 @@
         ],
         "title": "get_coin_categories_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_developer_activity",
+      "title": "Get Developer Activity",
       "description": "Developer activity\n\nGitHub developer-activity snapshots per coin — commits, contributors\nand related metrics over time. Filter by coin or date.",
       "inputSchema": {
         "properties": {
@@ -2364,10 +2569,14 @@
         },
         "title": "get_developer_activityArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_developer_activity_detail",
+      "title": "Get Developer Activity Detail",
       "description": "Get a single developer-activity snapshot\n\nOne developer-activity snapshot by its ID.",
       "inputSchema": {
         "properties": {
@@ -2403,10 +2612,14 @@
         ],
         "title": "get_developer_activity_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_exchanges",
+      "title": "Get Exchanges",
       "description": "Centralized exchanges\n\nCentralized exchange (CEX) reference data — trust score, 24h BTC trading\nvolume, country and year established. Filter by country, trading\nincentive or minimum trust score; sort by trust score, volume, name or\nage.",
       "inputSchema": {
         "properties": {
@@ -2453,10 +2666,14 @@
         },
         "title": "get_exchangesArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_exchanges_detail",
+      "title": "Get Exchanges Detail",
       "description": "Get a single exchange\n\nOne centralized exchange by its ID, with its full profile and trust\nmetrics.",
       "inputSchema": {
         "properties": {
@@ -2492,10 +2709,14 @@
         ],
         "title": "get_exchanges_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_onchain_dexes",
+      "title": "Get Onchain Dexes",
       "description": "On-chain DEXes\n\nDecentralized exchange (DEX) reference data with the blockchain\nnetworks each supports. Filter by project (tags, including\nparent-network tags) or DEX id.",
       "inputSchema": {
         "properties": {
@@ -2542,10 +2763,14 @@
         },
         "title": "get_onchain_dexesArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_onchain_dexes_detail",
+      "title": "Get Onchain Dexes Detail",
       "description": "Get a single DEX\n\nOne decentralized exchange by its ID, with its network tags.",
       "inputSchema": {
         "properties": {
@@ -2581,10 +2806,14 @@
         ],
         "title": "get_onchain_dexes_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_kasandra_patterns",
+      "title": "Get Kasandra Patterns",
       "description": "AI-detected chart patterns\n\nRecent chart patterns Kasandra AI has matched on a coin's market\nhistory (e.g. double top, head-and-shoulders), each with a\nbullish/bearish signal and confidence score. Filter by interval or\npattern type; cap the count with limit (default 20, max 100).",
       "inputSchema": {
         "properties": {
@@ -2646,10 +2875,14 @@
         ],
         "title": "get_kasandra_patternsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_security_exploits",
+      "title": "Get Security Exploits",
       "description": "Exploits & security incidents\n\nOn-chain exploit and hack alerts sourced from DeFiHackLabs and\nRekt.news, with amount lost, chain, protocol and attack type. Filter\nby chain, attack type, protocol, minimum amount, date or period; sort\nby date or amount.",
       "inputSchema": {
         "properties": {
@@ -2696,10 +2929,14 @@
         },
         "title": "get_security_exploitsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "get_security_exploits_detail",
+      "title": "Get Security Exploits Detail",
       "description": "Get a single security incident\n\nOne exploit/security alert by its ID, with its full details.",
       "inputSchema": {
         "properties": {
@@ -2735,10 +2972,14 @@
         ],
         "title": "get_security_exploits_detailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     },
     {
       "name": "search_projects",
+      "title": "Search Projects",
       "description": "Search project-tagged content across the aggregated superfeed.",
       "inputSchema": {
         "properties": {
@@ -2831,6 +3072,9 @@
         ],
         "title": "search_projectsArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
       }
     }
   ]

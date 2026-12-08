@@ -15,6 +15,7 @@ import CONFIG from "../config";
 import { CAPABILITY_COUNT } from "../data/apiSurface";
 import { CAPABILITY_PAGES_VERIFIED_ON } from "../data/capabilityPages";
 import { recipesUsing } from "../data/capabilityLinks";
+import ComparedWith from "../components/ComparedWith";
 
 /**
  * `/api/data/{slug}` — one page per headline data capability.
@@ -274,6 +275,8 @@ const CapabilityPage = ({ page }) => {
               </ul>
             </div>
           )}
+
+          <ComparedWith owner={`/api/data/${page.slug}`} />
 
           <div className="flex flex-wrap gap-3.5 mt-7">
             <a

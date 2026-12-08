@@ -4,6 +4,7 @@ import { Layout, Section } from "../shared";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import { Rich } from "../components/ui/Rich";
 import CONFIG from "../config";
+import ComparedWith from "../components/ComparedWith";
 import { capabilityPagePath } from "../data/capabilityLinks";
 import { CAPABILITY_COUNT, TOOL_COUNT, API_COMMANDS } from "../data/apiSurface";
 import {
@@ -449,6 +450,7 @@ const ClientPage = ({ client, guide }) => {
               Cookbook: worked use cases
             </a>
           </div>
+          <ComparedWith owner={`${CONFIG.mcp}/${client.slug}`} />
         </Wrap>
       </Section>
     </Layout>

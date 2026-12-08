@@ -21,6 +21,7 @@ import {
   MCP_CLIENTS,
   MCP_CLIENTS_VERIFIED_ON,
 } from "../data/mcpClients";
+import ComparedWith from "../components/ComparedWith";
 
 /**
  * /mcp — the MCP server page.
@@ -260,6 +261,7 @@ const McpPage = () => (
               Cookbook: worked use cases
             </a>
           </div>
+          <ComparedWith owner={CONFIG.mcp} />
         </div>
       </div>
     </Section>

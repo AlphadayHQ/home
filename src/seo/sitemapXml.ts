@@ -54,7 +54,7 @@ export function sitemapIndexXml(entries: Array<{ loc: string }>): string {
   );
 }
 
-/** The child sitemaps the index lists, in order. `posts.xml` is served live. */
-export const SITEMAP_FILES = ["pages", "projects", "posts"].map(
+/** The child sitemaps the index lists, in order. `posts.xml` and `compare.xml` are served live. */
+export const SITEMAP_FILES = ["pages", "projects", "posts", "compare"].map(
   (name) => `${SITE_URL}/sitemaps/${name}.xml`
 );

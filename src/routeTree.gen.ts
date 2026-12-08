@@ -21,14 +21,21 @@ import { Route as ApiDocsRouteImport } from './routes/api.docs'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as BSplatRouteImport } from './routes/b.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as CompareIndexRouteImport } from './routes/compare.index'
+import { Route as CompareSlugRouteImport } from './routes/compare.$slug'
 import { Route as CookbookIndexRouteImport } from './routes/cookbook.index'
 import { Route as CookbookRecipeRouteImport } from './routes/cookbook.$recipe'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsMonthRouteImport } from './routes/events.$month'
 import { Route as McpIndexRouteImport } from './routes/mcp.index'
 import { Route as McpClientRouteImport } from './routes/mcp.$client'
+import { Route as SitemapsCompareDotxmlRouteImport } from './routes/sitemaps.compare[.]xml'
 import { Route as SitemapsPostsDotxmlRouteImport } from './routes/sitemaps.posts[.]xml'
 import { Route as ApiDataCapabilityRouteImport } from './routes/api.data.$capability'
+import { Route as CompareBestIndexRouteImport } from './routes/compare.best.index'
+import { Route as CompareBestSlugRouteImport } from './routes/compare.best.$slug'
+import { Route as CompareMcpIndexRouteImport } from './routes/compare.mcp.index'
+import { Route as CompareMcpSlugRouteImport } from './routes/compare.mcp.$slug'
 import { Route as ProjectsSlugIndexRouteImport } from './routes/projects.$slug.index'
 import { Route as ProjectsSlugTopicRouteImport } from './routes/projects.$slug.$topic'
 import { Route as ProjectsSlugThisWeekRouteImport } from './routes/projects.$slug.this-week'
@@ -103,6 +110,16 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareIndexRoute = CompareIndexRouteImport.update({
+  id: '/compare/',
+  path: '/compare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareSlugRoute = CompareSlugRouteImport.update({
+  id: '/compare/$slug',
+  path: '/compare/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CookbookIndexRoute = CookbookIndexRouteImport.update({
   id: '/cookbook/',
   path: '/cookbook/',
@@ -133,6 +150,11 @@ const McpClientRoute = McpClientRouteImport.update({
   path: '/mcp/$client',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapsCompareDotxmlRoute = SitemapsCompareDotxmlRouteImport.update({
+  id: '/sitemaps/compare.xml',
+  path: '/sitemaps/compare.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapsPostsDotxmlRoute = SitemapsPostsDotxmlRouteImport.update({
   id: '/sitemaps/posts.xml',
   path: '/sitemaps/posts.xml',
@@ -141,6 +163,26 @@ const SitemapsPostsDotxmlRoute = SitemapsPostsDotxmlRouteImport.update({
 const ApiDataCapabilityRoute = ApiDataCapabilityRouteImport.update({
   id: '/api/data/$capability',
   path: '/api/data/$capability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareBestIndexRoute = CompareBestIndexRouteImport.update({
+  id: '/compare/best/',
+  path: '/compare/best/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareBestSlugRoute = CompareBestSlugRouteImport.update({
+  id: '/compare/best/$slug',
+  path: '/compare/best/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareMcpIndexRoute = CompareMcpIndexRouteImport.update({
+  id: '/compare/mcp/',
+  path: '/compare/mcp/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareMcpSlugRoute = CompareMcpSlugRouteImport.update({
+  id: '/compare/mcp/$slug',
+  path: '/compare/mcp/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsSlugIndexRoute = ProjectsSlugIndexRouteImport.update({
@@ -222,22 +264,29 @@ export interface FileRoutesByFullPath {
   '/api/docs': typeof ApiDocsRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/b/$': typeof BSplatRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/cookbook/$recipe': typeof CookbookRecipeRoute
   '/events/$month': typeof EventsMonthRoute
   '/mcp/$client': typeof McpClientRoute
+  '/sitemaps/compare.xml': typeof SitemapsCompareDotxmlRoute
   '/sitemaps/posts.xml': typeof SitemapsPostsDotxmlRoute
   '/api/': typeof ApiIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/compare/': typeof CompareIndexRoute
   '/cookbook/': typeof CookbookIndexRoute
   '/events/': typeof EventsIndexRoute
   '/mcp/': typeof McpIndexRoute
   '/api/data/$capability': typeof ApiDataCapabilityRoute
+  '/compare/best/$slug': typeof CompareBestSlugRoute
+  '/compare/mcp/$slug': typeof CompareMcpSlugRoute
   '/projects/$slug/$topic': typeof ProjectsSlugTopicRoute
   '/projects/$slug/this-week': typeof ProjectsSlugThisWeekRoute
   '/research/governance/$slug': typeof ResearchGovernanceSlugRoute
   '/research/podcasts/$slug': typeof ResearchPodcastsSlugRoute
   '/research/trending/$slug': typeof ResearchTrendingSlugRoute
   '/security/exploits/$slug': typeof SecurityExploitsSlugRoute
+  '/compare/best/': typeof CompareBestIndexRoute
+  '/compare/mcp/': typeof CompareMcpIndexRoute
   '/projects/$slug/': typeof ProjectsSlugIndexRoute
   '/research/governance/': typeof ResearchGovernanceIndexRoute
   '/research/podcasts/': typeof ResearchPodcastsIndexRoute
@@ -257,22 +306,29 @@ export interface FileRoutesByTo {
   '/api/docs': typeof ApiDocsRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/b/$': typeof BSplatRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/cookbook/$recipe': typeof CookbookRecipeRoute
   '/events/$month': typeof EventsMonthRoute
   '/mcp/$client': typeof McpClientRoute
+  '/sitemaps/compare.xml': typeof SitemapsCompareDotxmlRoute
   '/sitemaps/posts.xml': typeof SitemapsPostsDotxmlRoute
   '/api': typeof ApiIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/compare': typeof CompareIndexRoute
   '/cookbook': typeof CookbookIndexRoute
   '/events': typeof EventsIndexRoute
   '/mcp': typeof McpIndexRoute
   '/api/data/$capability': typeof ApiDataCapabilityRoute
+  '/compare/best/$slug': typeof CompareBestSlugRoute
+  '/compare/mcp/$slug': typeof CompareMcpSlugRoute
   '/projects/$slug/$topic': typeof ProjectsSlugTopicRoute
   '/projects/$slug/this-week': typeof ProjectsSlugThisWeekRoute
   '/research/governance/$slug': typeof ResearchGovernanceSlugRoute
   '/research/podcasts/$slug': typeof ResearchPodcastsSlugRoute
   '/research/trending/$slug': typeof ResearchTrendingSlugRoute
   '/security/exploits/$slug': typeof SecurityExploitsSlugRoute
+  '/compare/best': typeof CompareBestIndexRoute
+  '/compare/mcp': typeof CompareMcpIndexRoute
   '/projects/$slug': typeof ProjectsSlugIndexRoute
   '/research/governance': typeof ResearchGovernanceIndexRoute
   '/research/podcasts': typeof ResearchPodcastsIndexRoute
@@ -293,22 +349,29 @@ export interface FileRoutesById {
   '/api/docs': typeof ApiDocsRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/b/$': typeof BSplatRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/cookbook/$recipe': typeof CookbookRecipeRoute
   '/events/$month': typeof EventsMonthRoute
   '/mcp/$client': typeof McpClientRoute
+  '/sitemaps/compare.xml': typeof SitemapsCompareDotxmlRoute
   '/sitemaps/posts.xml': typeof SitemapsPostsDotxmlRoute
   '/api/': typeof ApiIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/compare/': typeof CompareIndexRoute
   '/cookbook/': typeof CookbookIndexRoute
   '/events/': typeof EventsIndexRoute
   '/mcp/': typeof McpIndexRoute
   '/api/data/$capability': typeof ApiDataCapabilityRoute
+  '/compare/best/$slug': typeof CompareBestSlugRoute
+  '/compare/mcp/$slug': typeof CompareMcpSlugRoute
   '/projects/$slug/$topic': typeof ProjectsSlugTopicRoute
   '/projects/$slug/this-week': typeof ProjectsSlugThisWeekRoute
   '/research/governance/$slug': typeof ResearchGovernanceSlugRoute
   '/research/podcasts/$slug': typeof ResearchPodcastsSlugRoute
   '/research/trending/$slug': typeof ResearchTrendingSlugRoute
   '/security/exploits/$slug': typeof SecurityExploitsSlugRoute
+  '/compare/best/': typeof CompareBestIndexRoute
+  '/compare/mcp/': typeof CompareMcpIndexRoute
   '/projects/$slug/': typeof ProjectsSlugIndexRoute
   '/research/governance/': typeof ResearchGovernanceIndexRoute
   '/research/podcasts/': typeof ResearchPodcastsIndexRoute
@@ -330,22 +393,29 @@ export interface FileRouteTypes {
     | '/api/docs'
     | '/authors/$slug'
     | '/b/$'
+    | '/compare/$slug'
     | '/cookbook/$recipe'
     | '/events/$month'
     | '/mcp/$client'
+    | '/sitemaps/compare.xml'
     | '/sitemaps/posts.xml'
     | '/api/'
     | '/blog/'
+    | '/compare/'
     | '/cookbook/'
     | '/events/'
     | '/mcp/'
     | '/api/data/$capability'
+    | '/compare/best/$slug'
+    | '/compare/mcp/$slug'
     | '/projects/$slug/$topic'
     | '/projects/$slug/this-week'
     | '/research/governance/$slug'
     | '/research/podcasts/$slug'
     | '/research/trending/$slug'
     | '/security/exploits/$slug'
+    | '/compare/best/'
+    | '/compare/mcp/'
     | '/projects/$slug/'
     | '/research/governance/'
     | '/research/podcasts/'
@@ -365,22 +435,29 @@ export interface FileRouteTypes {
     | '/api/docs'
     | '/authors/$slug'
     | '/b/$'
+    | '/compare/$slug'
     | '/cookbook/$recipe'
     | '/events/$month'
     | '/mcp/$client'
+    | '/sitemaps/compare.xml'
     | '/sitemaps/posts.xml'
     | '/api'
     | '/blog'
+    | '/compare'
     | '/cookbook'
     | '/events'
     | '/mcp'
     | '/api/data/$capability'
+    | '/compare/best/$slug'
+    | '/compare/mcp/$slug'
     | '/projects/$slug/$topic'
     | '/projects/$slug/this-week'
     | '/research/governance/$slug'
     | '/research/podcasts/$slug'
     | '/research/trending/$slug'
     | '/security/exploits/$slug'
+    | '/compare/best'
+    | '/compare/mcp'
     | '/projects/$slug'
     | '/research/governance'
     | '/research/podcasts'
@@ -400,22 +477,29 @@ export interface FileRouteTypes {
     | '/api/docs'
     | '/authors/$slug'
     | '/b/$'
+    | '/compare/$slug'
     | '/cookbook/$recipe'
     | '/events/$month'
     | '/mcp/$client'
+    | '/sitemaps/compare.xml'
     | '/sitemaps/posts.xml'
     | '/api/'
     | '/blog/'
+    | '/compare/'
     | '/cookbook/'
     | '/events/'
     | '/mcp/'
     | '/api/data/$capability'
+    | '/compare/best/$slug'
+    | '/compare/mcp/$slug'
     | '/projects/$slug/$topic'
     | '/projects/$slug/this-week'
     | '/research/governance/$slug'
     | '/research/podcasts/$slug'
     | '/research/trending/$slug'
     | '/security/exploits/$slug'
+    | '/compare/best/'
+    | '/compare/mcp/'
     | '/projects/$slug/'
     | '/research/governance/'
     | '/research/podcasts/'
@@ -436,22 +520,29 @@ export interface RootRouteChildren {
   ApiDocsRoute: typeof ApiDocsRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
   BSplatRoute: typeof BSplatRoute
+  CompareSlugRoute: typeof CompareSlugRoute
   CookbookRecipeRoute: typeof CookbookRecipeRoute
   EventsMonthRoute: typeof EventsMonthRoute
   McpClientRoute: typeof McpClientRoute
+  SitemapsCompareDotxmlRoute: typeof SitemapsCompareDotxmlRoute
   SitemapsPostsDotxmlRoute: typeof SitemapsPostsDotxmlRoute
   ApiIndexRoute: typeof ApiIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  CompareIndexRoute: typeof CompareIndexRoute
   CookbookIndexRoute: typeof CookbookIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   McpIndexRoute: typeof McpIndexRoute
   ApiDataCapabilityRoute: typeof ApiDataCapabilityRoute
+  CompareBestSlugRoute: typeof CompareBestSlugRoute
+  CompareMcpSlugRoute: typeof CompareMcpSlugRoute
   ProjectsSlugTopicRoute: typeof ProjectsSlugTopicRoute
   ProjectsSlugThisWeekRoute: typeof ProjectsSlugThisWeekRoute
   ResearchGovernanceSlugRoute: typeof ResearchGovernanceSlugRoute
   ResearchPodcastsSlugRoute: typeof ResearchPodcastsSlugRoute
   ResearchTrendingSlugRoute: typeof ResearchTrendingSlugRoute
   SecurityExploitsSlugRoute: typeof SecurityExploitsSlugRoute
+  CompareBestIndexRoute: typeof CompareBestIndexRoute
+  CompareMcpIndexRoute: typeof CompareMcpIndexRoute
   ProjectsSlugIndexRoute: typeof ProjectsSlugIndexRoute
   ResearchGovernanceIndexRoute: typeof ResearchGovernanceIndexRoute
   ResearchPodcastsIndexRoute: typeof ResearchPodcastsIndexRoute
@@ -547,6 +638,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare/': {
+      id: '/compare/'
+      path: '/compare'
+      fullPath: '/compare/'
+      preLoaderRoute: typeof CompareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/$slug': {
+      id: '/compare/$slug'
+      path: '/compare/$slug'
+      fullPath: '/compare/$slug'
+      preLoaderRoute: typeof CompareSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cookbook/': {
       id: '/cookbook/'
       path: '/cookbook'
@@ -589,6 +694,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpClientRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemaps/compare.xml': {
+      id: '/sitemaps/compare.xml'
+      path: '/sitemaps/compare.xml'
+      fullPath: '/sitemaps/compare.xml'
+      preLoaderRoute: typeof SitemapsCompareDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemaps/posts.xml': {
       id: '/sitemaps/posts.xml'
       path: '/sitemaps/posts.xml'
@@ -601,6 +713,34 @@ declare module '@tanstack/react-router' {
       path: '/api/data/$capability'
       fullPath: '/api/data/$capability'
       preLoaderRoute: typeof ApiDataCapabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/best/': {
+      id: '/compare/best/'
+      path: '/compare/best'
+      fullPath: '/compare/best/'
+      preLoaderRoute: typeof CompareBestIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/best/$slug': {
+      id: '/compare/best/$slug'
+      path: '/compare/best/$slug'
+      fullPath: '/compare/best/$slug'
+      preLoaderRoute: typeof CompareBestSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/mcp/': {
+      id: '/compare/mcp/'
+      path: '/compare/mcp'
+      fullPath: '/compare/mcp/'
+      preLoaderRoute: typeof CompareMcpIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/mcp/$slug': {
+      id: '/compare/mcp/$slug'
+      path: '/compare/mcp/$slug'
+      fullPath: '/compare/mcp/$slug'
+      preLoaderRoute: typeof CompareMcpSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$slug/': {
@@ -708,22 +848,29 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDocsRoute: ApiDocsRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,
   BSplatRoute: BSplatRoute,
+  CompareSlugRoute: CompareSlugRoute,
   CookbookRecipeRoute: CookbookRecipeRoute,
   EventsMonthRoute: EventsMonthRoute,
   McpClientRoute: McpClientRoute,
+  SitemapsCompareDotxmlRoute: SitemapsCompareDotxmlRoute,
   SitemapsPostsDotxmlRoute: SitemapsPostsDotxmlRoute,
   ApiIndexRoute: ApiIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  CompareIndexRoute: CompareIndexRoute,
   CookbookIndexRoute: CookbookIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   McpIndexRoute: McpIndexRoute,
   ApiDataCapabilityRoute: ApiDataCapabilityRoute,
+  CompareBestSlugRoute: CompareBestSlugRoute,
+  CompareMcpSlugRoute: CompareMcpSlugRoute,
   ProjectsSlugTopicRoute: ProjectsSlugTopicRoute,
   ProjectsSlugThisWeekRoute: ProjectsSlugThisWeekRoute,
   ResearchGovernanceSlugRoute: ResearchGovernanceSlugRoute,
   ResearchPodcastsSlugRoute: ResearchPodcastsSlugRoute,
   ResearchTrendingSlugRoute: ResearchTrendingSlugRoute,
   SecurityExploitsSlugRoute: SecurityExploitsSlugRoute,
+  CompareBestIndexRoute: CompareBestIndexRoute,
+  CompareMcpIndexRoute: CompareMcpIndexRoute,
   ProjectsSlugIndexRoute: ProjectsSlugIndexRoute,
   ResearchGovernanceIndexRoute: ResearchGovernanceIndexRoute,
   ResearchPodcastsIndexRoute: ResearchPodcastsIndexRoute,
