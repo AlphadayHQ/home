@@ -11,7 +11,7 @@ programmatic surfaces below; the product is the shop window, the layer is
 the thing.
 
 This file is generated at build time from the live API spec and a live MCP
-tools/list call. Generated: 2026-12-03
+tools/list call. Generated: 2026-12-09
 
 ## Start here
 
@@ -27,11 +27,16 @@ tools/list call. Generated: 2026-12-03
 Public reads are open — no account, no key, no signup. Verified against the
 live API: `curl https://api.alphaday.com/items/news/` returns 200 with no headers set.
 
-The OpenAPI document declares `tokenAuth` and `cookieAuth` on every
-operation. That reflects the optional per-user layer, not a requirement:
-personalised endpoints (`/items/*/bookmarks/`) return 401 anonymously, while
-every public collection returns 200. Per-user fields such as
-`is_bookmarked` and `is_liked` are the reason the schemes are declared.
+The OpenAPI document marks 59 of 65 operations as callable
+anonymously. The other 6 act for a signed-in user (`tokenAuth` or
+`cookieAuth`) and return 401 without one:
+
+- `GET /items/blogs/bookmarks/`
+- `GET /items/news/bookmarks/`
+- `GET /items/podcasts/bookmarks/`
+- `GET /items/videos/bookmarks/`
+- `GET /posts/{slug}/revisions/`
+- `GET /posts/{slug}/revisions/{revision_version}/`
 
 ## Connecting an agent
 

@@ -49,6 +49,7 @@
           "coins"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -89,6 +90,7 @@
           "coins"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -192,6 +194,7 @@
           "coins"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -232,6 +235,7 @@
           "coins"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -362,6 +366,7 @@
           "exchanges"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -402,6 +407,7 @@
           "exchanges"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -499,6 +505,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -539,6 +546,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -597,6 +605,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -703,6 +712,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -743,6 +753,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -772,6 +783,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -996,6 +1008,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1036,6 +1049,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1065,6 +1079,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1094,6 +1109,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1123,6 +1139,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1212,6 +1229,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1252,6 +1270,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1281,6 +1300,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1392,6 +1412,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1432,6 +1453,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1490,6 +1512,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1529,6 +1552,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1558,6 +1582,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1647,6 +1672,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1687,6 +1713,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1745,6 +1772,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1834,6 +1862,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1874,6 +1903,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1932,6 +1962,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -1961,6 +1992,7 @@
           "items"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2011,6 +2043,7 @@
           "kasandra"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2063,6 +2096,7 @@
           "keywords"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2103,6 +2137,7 @@
           "keywords"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2152,6 +2187,7 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2192,6 +2228,7 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2260,6 +2297,7 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2317,13 +2355,13 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
           {
             "cookieAuth": []
-          },
-          {}
+          }
         ],
         "responses": {
           "200": {
@@ -2367,6 +2405,7 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2407,6 +2446,7 @@
           "market"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2472,6 +2512,7 @@
           "onchain-dexes"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2512,6 +2553,7 @@
           "onchain-dexes"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2561,6 +2603,7 @@
           "personas"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2601,6 +2644,7 @@
           "personas"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2723,6 +2767,7 @@
           "posts"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -2835,6 +2880,7 @@
           "posts"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3225,6 +3271,7 @@
           "security"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3265,6 +3312,7 @@
           "security"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3345,6 +3393,7 @@
           "tags"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3384,6 +3433,7 @@
           "tags"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3457,6 +3507,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3497,6 +3548,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3571,6 +3623,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3644,6 +3697,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3684,6 +3738,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3766,6 +3821,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3806,6 +3862,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },
@@ -3851,6 +3908,7 @@
           "tvl"
         ],
         "security": [
+          {},
           {
             "tokenAuth": []
           },

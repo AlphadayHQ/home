@@ -27,6 +27,8 @@ const fetch = require("node-fetch");
 const { ageInDays, assertNotStale, describeAge } = require("./staleness");
 
 const SPEC_JSON = resolve(__dirname, "../src/api/docs-spec.generated.json");
+// The upstream spec as build-api-docs copied it, with per-operation security.
+const PUBLIC_SPEC = resolve(__dirname, "../public/openapi.json");
 // Last known-good tool list. Committed, so a fresh CI checkout has something to
 // fall back to — a cache that only exists on the machine that wrote it is not a
 // fallback, it is a local convenience.
@@ -183,6 +185,29 @@ This file is generated at build time from the live API spec and a live MCP
 tools/list call. Generated: ${generatedAt}
 `;
 
+// Read from the spec rather than written by hand: the hand-written version
+// said every operation required auth, and stayed in the file after the API
+// opened them up.
+function readAuth() {
+  const spec = JSON.parse(readFileSync(PUBLIC_SPEC, "utf8"));
+  const open = (sec) => !sec || sec.length === 0 || sec.some((s) => !Object.keys(s).length);
+  const methods = ["get", "post", "put", "patch", "delete"];
+  const ops = Object.entries(spec.paths || {}).flatMap(([path, item]) =>
+    methods.filter((m) => item[m]).map((m) => ({ path, method: m, sec: item[m].security ?? spec.security }))
+  );
+  const locked = ops.filter((op) => !open(op.sec)).map((op) => `${op.method.toUpperCase()} ${op.path}`);
+  return { total: ops.length, locked };
+}
+
+function authParagraph({ total, locked }) {
+  if (!locked.length) return `The OpenAPI document marks all ${total} operations as callable anonymously.`;
+  return `The OpenAPI document marks ${total - locked.length} of ${total} operations as callable
+anonymously. The other ${locked.length} act for a signed-in user (\`tokenAuth\` or
+\`cookieAuth\`) and return 401 without one:
+
+${locked.map((op) => `- \`${op}\``).join("\n")}`;
+}
+
 function accessSection(docs, mcp) {
   const toolCount = mcp.tools.length;
   const version = mcp.serverInfo?.version ? ` (v${mcp.serverInfo.version})` : "";
@@ -201,11 +226,7 @@ function accessSection(docs, mcp) {
 Public reads are open — no account, no key, no signup. Verified against the
 live API: \`curl ${API_BASE}/items/news/\` returns 200 with no headers set.
 
-The OpenAPI document declares \`tokenAuth\` and \`cookieAuth\` on every
-operation. That reflects the optional per-user layer, not a requirement:
-personalised endpoints (\`/items/*/bookmarks/\`) return 401 anonymously, while
-every public collection returns 200. Per-user fields such as
-\`is_bookmarked\` and \`is_liked\` are the reason the schemes are declared.
+${authParagraph(docs.auth)}
 
 ## Connecting an agent
 
@@ -315,6 +336,7 @@ async function main() {
   const docs = readApiDocs();
   // The generated module records the spec's own version; fall back for older ones.
   docs.openapiVersion = docs.openapiVersion || "3.0.3";
+  docs.auth = readAuth();
 
   let mcp = null;
   try {
